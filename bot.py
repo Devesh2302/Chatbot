@@ -16,8 +16,25 @@ def get_meaning(word):
      meaning = data[0]["meanings"][0]["definitions"][0]["definition"]
      return meaning
  else:
-     print("Sorry I could not find the meaning of the word")
+     return"Sorry I could not find the meaning of the word"
 
+#For Weather
+
+def weather_(city):
+    APIkey ="9b3d172c0717496babe1cd75df0ebdea"
+    url2=f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={APIkey}&units=metric"
+    req = requests.get(url2)
+    if req.status_code==200:
+        data= req.json()
+        main= data["main"]
+        temp= main["temp"]
+        humidity= main["humidity"]
+        desc= data["weather"][0]["description"]
+        return f"Weather in {city}: {desc}, Temp: {temp}°C, Humidity: {humidity}%"
+    elif req.status_code==400 or req.status_code==404:
+        return f"City {city} not found"
+    else:
+        return "Sorry, unable to fetch the weather right now."
 
 
 def Nilay():
@@ -42,6 +59,15 @@ def Nilay():
                print("Nilay: Please provide a valid word to define") 
             continue
 
+        elif user_input.startswith("weather in"):
+            city= user_input.replace("weather in","").strip()
+            if city:
+                weather_info =weather_(city)
+                print(f"Nilay: {weather_info}")
+            else:
+                print("Nilay: Unable to fetch weather of that area")    
+            continue        
+            
         # Maths calculation
         try:
             result = eval(user_input) 
